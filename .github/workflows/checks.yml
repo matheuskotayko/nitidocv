@@ -1,0 +1,48 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm build
+
+  # Some problems only exist inside the image, such as a missing font.
+  pdf-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t nitidocv-pdf -f apps/pdf/Dockerfile .
+      - name: Export the example
+        run: |
+          docker run -d --name pdf -p 3000:3000 nitidocv-pdf
+          jq '{resume: .}' packages/core/examples/resume.example.json > body.json
+          curl --fail --silent --show-error --retry 10 --retry-delay 1 --retry-all-errors \
+            -H 'Content-Type: application/json' --data @body.json \
+            -o example.pdf http://localhost:3000/export-pdf
+          head -c 5 example.pdf | grep -q '%PDF-'
+      - if: failure()
+        run: docker logs pdf
