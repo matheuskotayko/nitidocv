@@ -5,21 +5,36 @@
 </p>
 
 > A resume editor for people who apply through systems that read the PDF before any person does.
-> Fill in a form, watch the resume build next to it, and download an A4 PDF whose text those systems
-> (ATS) can read.
+> Fill in a form, watch the resume build next to it, and download an A4 PDF whose text those
+> systems (ATS) can read.
+
+[![Checks](https://github.com/matheuskotayko/nitidocv/actions/workflows/checks.yml/badge.svg)](https://github.com/matheuskotayko/nitidocv/actions/workflows/checks.yml)
+[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Node](https://img.shields.io/badge/node-24-blue)](.nvmrc)
 
 <p align="center">
   <img src=".github/assets/editor.jpg" alt="Editor with the sections, the form and the resume preview side by side" width="820" />
-  <img src=".github/assets/home.jpg" alt="Home page, with what the site does on the left and a finished resume on the right" width="820" />
 </p>
+
+**Built with** TypeScript, React, Node.js, Express, Puppeteer, Docker and GitHub Actions.
 
 ## Why use it
 
 - **Made to be read by machines.** One column, real section headings and selectable text, with nothing locked inside an image.
-- **The preview is the PDF.** Both come from the same HTML, so there is no second layout to drift.
-- **Your resume is yours, in one file.** Export it to JSON, keep it wherever you like and import it again later.
-- **In English and Portuguese.** The interface and the resume, each one with its own choice.
-- **No account.** There is no login, and the resume is not stored on a server.
+- **Your resume is yours, in one file.** There is no account. The resume stays in your browser, and you can export it to JSON and import it again later.
+- **In English and Portuguese.** Switching the language translates the interface and the section titles. What you wrote stays as it is.
+
+## Engineering decisions
+
+Each one has a test that fails if the decision is broken.
+
+- **The PDF service treats every request as hostile.** It takes resume data and never a finished page. Typed text is escaped, and Chromium prints with scripts turned off and every network request blocked, so a resume cannot run code or reach the server's network. Tests: [`pdfRenderer.test.ts`](apps/pdf/test/pdfRenderer.test.ts), [`page.test.ts`](packages/core/test/render/page.test.ts).
+- **The preview is the PDF.** One renderer, with no dependency on React or the browser, builds the HTML for both. The tests compare the two pages and check in a real Chromium that the lines break in the same place. Tests: [`app.test.ts`](apps/pdf/test/app.test.ts), [`layout.test.ts`](apps/pdf/test/layout.test.ts).
+- **The first two exports can arrive together.** Chromium is unpacked on first use, and the library takes a half-written file as ready. A second request in that moment used to fail. Now it waits for the first one. Test: [`pdfRenderer.test.ts`](apps/pdf/test/pdfRenderer.test.ts).
+- **A bad file does not lose the good part.** An imported JSON is checked field by field. What is valid gets in, and the person sees what was ignored and why. Test: [`parseResume.test.ts`](packages/core/test/model/parseResume.test.ts).
+- **No resume content in logs.** When an export fails, only the kind of error is recorded, because the message could quote the resume. Test: [`app.test.ts`](apps/pdf/test/app.test.ts).
+
+Every pull request runs more than 200 tests, builds the Docker image of the PDF service and exports a real PDF with it.
 
 ## How it works
 
@@ -40,17 +55,17 @@ service you configure, which builds the same page and prints it with Chromium.
 
 ## Quick start
 
-You need Node 24, pnpm 10 (`corepack enable` installs it) and Docker for PDF export.
-
-From the repository folder:
+There is no public version yet, so run it on your machine. You need Node 24, pnpm 10 (`corepack enable` installs it) and Docker for PDF export.
 
 ```bash
+git clone https://github.com/matheuskotayko/nitidocv.git
+cd nitidocv
 pnpm install
 cp apps/web/.env.example apps/web/.env.local
 pnpm dev
 ```
 
-Open <http://localhost:5173/editor>. In another terminal, start the PDF service:
+Open <http://localhost:5173/editor> and click **Load Example**. In another terminal, start the PDF service:
 
 ```bash
 docker build -t nitidocv-pdf -f apps/pdf/Dockerfile .
@@ -59,7 +74,6 @@ docker run --rm -p 3000:3000 nitidocv-pdf
 
 ## Everyday use
 
-- **See a finished resume:** click **Load Example**.
 - **Choose the language:** the interface has English and Portuguese, in the top bar. Changing it in the editor also changes the section titles of the resume. To write a resume in another language, choose it in **Titles and order**.
 - **Change titles and order:** in **Titles and order**, write your own titles and move the sections with the arrows.
 - **Keep your work:** the editor saves in your browser as you type. Click **Export JSON** to have a copy or to move to another device.
@@ -91,8 +105,8 @@ The site and the PDF service are published separately.
 
 - Resume content is saved in your browser (`localStorage`), without encryption, and only leaves it when you export the PDF. **Clear All** erases the saved copy.
 - The home page creates a random ID per browser to count visitors. With Redis configured, that ID is kept for one year. It is not linked to the resume.
-- The PDF service takes the resume data, not a finished page. The browser that makes the file runs no scripts and has no network access, and error answers show no server details.
 - The site has a privacy page, at `/privacy`, written for the Brazilian law (LGPD). If you publish your own copy, change the name and the address in [`site.ts`](apps/web/src/features/home/site.ts) and check if the text still holds.
+- Found a vulnerability? [Report it in private](https://github.com/matheuskotayko/nitidocv/security/advisories/new).
 - The service has no login. Before publishing it, set `ALLOWED_ORIGINS` to your site and `TRUST_PROXY_HOPS` to match the hosting. The limits per IP and on simultaneous PDFs reduce abuse, but do not replace the protection of the hosting.
 
 ## Contributing
