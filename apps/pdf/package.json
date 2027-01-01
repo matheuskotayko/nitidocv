@@ -1,0 +1,31 @@
+{
+  "name": "@ats-resume/pdf-service",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/server.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ats-resume/core": "workspace:*",
+    "@sparticuz/chromium": "^158.0.1",
+    "@upstash/redis": "^1.36.2",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^8.7.6",
+    "puppeteer-core": "^26.3.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^4.17.23",
+    "@types/node": "^24.0.0",
+    "vitest": "^3.2.7"
+  }
+}
