@@ -53,7 +53,7 @@ export default function EditorSections(props: EditorSectionProps) {
         aria-current={current === section ? "true" : undefined}
         className="flex min-h-9 items-center gap-2 text-muted transition-colors duration-150 hover:text-ink aria-[current=true]:font-medium aria-[current=true]:text-ink"
       >
-        {messages[section].heading}
+        {messages[section].heading}{" "}
         {isFilled(props.resume, section) && (
           <Check size={16} className="text-accent" aria-label={editor.filled} />
         )}
