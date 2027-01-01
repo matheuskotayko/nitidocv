@@ -1,4 +1,3 @@
-import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { Redis } from "@upstash/redis";
 
 const ONE_YEAR_IN_SECONDS = 60 * 60 * 24 * 365;
@@ -12,8 +11,20 @@ export interface CounterStore {
   mark(key: string): Promise<boolean>;
 }
 
+/** The part of a Vercel request that the counters read. */
+export interface MetricsRequest {
+  method?: string | undefined;
+  body?: unknown;
+}
+
+/** The part of a Vercel response that the counters use. */
+export interface MetricsResponse {
+  status(code: number): MetricsResponse;
+  json(body: unknown): unknown;
+}
+
 type OpenStore = () => CounterStore | undefined;
-type Handler = (req: VercelRequest, res: VercelResponse) => Promise<void>;
+type Handler = (req: MetricsRequest, res: MetricsResponse) => Promise<void>;
 
 /**
  * The real store, or `undefined` when Redis is not configured.
@@ -43,8 +54,8 @@ function createHandler(
   openStore: OpenStore,
   answer: (
     store: CounterStore,
-    req: VercelRequest,
-    res: VercelResponse,
+    req: MetricsRequest,
+    res: MetricsResponse,
   ) => Promise<void>,
 ): Handler {
   return async (req, res) => {

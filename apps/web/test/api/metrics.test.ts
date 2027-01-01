@@ -1,10 +1,10 @@
-import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   createReadHandler,
   createVisitHandler,
   openRedis,
   type CounterStore,
+  type MetricsResponse,
 } from "../../api/_metrics";
 
 const CLIENT_ID = "3f0c8a52-1b7e-4d0a-9c55-0d8f7a6b1e21";
@@ -26,7 +26,7 @@ class FakeRedis implements CounterStore {
   }
 }
 
-class FakeResponse {
+class FakeResponse implements MetricsResponse {
   code = 0;
   body: unknown;
   status(code: number): this {
@@ -45,10 +45,7 @@ async function call(
   body?: unknown,
 ): Promise<FakeResponse> {
   const response = new FakeResponse();
-  await handler(
-    { method, body } as VercelRequest,
-    response as unknown as VercelResponse,
-  );
+  await handler({ method, body }, response);
   return response;
 }
 
