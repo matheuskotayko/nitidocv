@@ -3,8 +3,9 @@ import { MemoryRouter } from "react-router";
 import EditorPage from "@/features/editor/EditorPage";
 import { I18nProvider } from "@/i18n/I18n";
 
+/** Also finds what is in the menu of narrow screens, which jsdom keeps closed. */
 export const button = (name: string | RegExp): HTMLElement =>
-  screen.getAllByRole("button", { name })[0]!;
+  screen.getAllByRole("button", { name, hidden: true })[0]!;
 export const click = (name: string | RegExp): void => {
   fireEvent.click(button(name));
 };
