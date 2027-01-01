@@ -1,0 +1,35 @@
+{
+  "name": "@ats-resume/web",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ats-resume/core": "workspace:*",
+    "@fontsource-variable/hanken-grotesk": "^6.0.1",
+    "@upstash/redis": "^1.36.2",
+    "lucide-react": "^0.564.0",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "react-router": "^7.18.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^24.0.0",
+    "@types/react": "18.2.66",
+    "@types/react-dom": "18.2.22",
+    "@vercel/node": "^5.6.3",
+    "@vitejs/plugin-react": "^4.5.0",
+    "jsdom": "^26.1.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  }
+}

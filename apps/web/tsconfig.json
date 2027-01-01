@@ -1,0 +1,23 @@
+{
+  "include": ["src", "test", "api", "vite-env.d.ts", "vite.config.ts"],
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noFallthroughCasesInSwitch": true,
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "jsx": "react-jsx",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "tsBuildInfoFile": "node_modules/.cache/web.tsbuildinfo",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@ats-resume/core": ["../../packages/core/src/index.ts"],
+      "@ats-resume/core/*": ["../../packages/core/*"]
+    }
+  }
+}

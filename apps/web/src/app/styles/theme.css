@@ -1,0 +1,23 @@
+/* White, black, gray and a cool off-white. Green marks one thing at a time: DESIGN.md says which. */
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+  --shadow-*: initial;
+
+  --color-white: #fff;
+  --color-transparent: transparent;
+  --color-ink: #171717;
+  --color-muted: #666;
+  --color-placeholder: #757575;
+  --color-line: #e6e6e6;
+  --color-outline: #929292;
+  --color-soft: #f1f6f7;
+  --color-accent: #0b7a4b;
+  --color-accent-dark: #075c38;
+  --color-accent-tint: #e7f4ed;
+  --color-danger: #a3190f;
+  --color-danger-tint: #fdeae7;
+
+  --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
+  --shadow-menu: 0 10px 28px -14px #0004;
+}
