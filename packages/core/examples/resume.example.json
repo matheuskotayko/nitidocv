@@ -1,0 +1,82 @@
+{
+  "language": "en",
+  "name": "Ana Souza",
+  "title": "Data Analyst",
+  "email": "ana.souza@example.com",
+  "phone_display": "+55 81 90000-0000",
+  "location": "Recife, Brazil",
+  "linkedin_url": "https://www.linkedin.com/in/ana-souza-exemplo",
+  "github_url": "https://github.com/ana-souza-exemplo",
+  "website_url": "https://ana.example.com",
+  "summary": "Data analyst who turns scattered spreadsheets into reports that people open every week. Three years in retail and logistics, from cleaning the data to presenting the result. Looking for a team where analysis takes part in the decision, not only in the slide.",
+  "skills": [
+    { "group": "Analysis", "items": ["SQL", "Python", "Excel", "Statistics"] },
+    { "group": "Reports", "items": ["Power BI", "Looker Studio", "Metabase"] },
+    { "group": "Data", "items": ["PostgreSQL", "BigQuery", "dbt"] },
+    {
+      "group": "Teamwork",
+      "items": ["Interviews with users", "Training", "Documentation"]
+    }
+  ],
+  "experience": [
+    {
+      "role": "Data Analyst",
+      "company": "Mercado Exemplo",
+      "date": "2024 — Present",
+      "bullets": [
+        "Automated the weekly sales report, which took two days by hand and now is ready in the morning",
+        "Found with the stores the products that ran out most often, and built the alert they use to restock",
+        "Teach a monthly class of SQL for people from other areas"
+      ]
+    },
+    {
+      "role": "Reports Assistant",
+      "company": "Transportadora Exemplo",
+      "date": "2022 — 2024",
+      "bullets": [
+        "Joined the delivery records of four branches in a single database",
+        "Wrote the guide that explains each number of the monthly report"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Late Buses",
+      "stack": "Python, PostgreSQL, Metabase",
+      "bullets": [
+        "Public map of the bus lines that are late most often, made from open data of the city",
+        "Collects the data every day and warns when the source changes its format"
+      ],
+      "links": [
+        {
+          "label": "Code",
+          "url": "https://github.com/ana-souza-exemplo/late-buses"
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "title": "BSc in Statistics",
+      "subtitle": "Universidade Exemplo",
+      "date": "2019 — 2023"
+    },
+    {
+      "title": "Data Modeling, 60-hour course",
+      "subtitle": "Escola Exemplo",
+      "date": "2024"
+    }
+  ],
+  "languages": [
+    { "name": "Portuguese", "level": "Native", "note": "" },
+    { "name": "English", "level": "Advanced", "note": "Meetings and reports" }
+  ],
+  "section_order": [
+    "summary",
+    "experience",
+    "projects",
+    "skills",
+    "education",
+    "languages"
+  ]
+}

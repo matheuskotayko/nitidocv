@@ -1,0 +1,131 @@
+/* One column, read from top to bottom, with everything aligned to the left. */
+:root {
+  --ink: #1c1c1c;
+  --quiet: #505050;
+  --rule: #c9c9c9;
+  --margin: 0.5in;
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: white;
+  color: var(--ink);
+  /* The image of the PDF service has the same letters under another name. */
+  font:
+    9.5pt / 1.38 Arial,
+    sans-serif;
+  /* A word wider than the page makes Chromium shrink the whole resume. */
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: unset;
+  text-decoration: unset;
+}
+
+h1 {
+  font-size: 23pt;
+  line-height: 1.1;
+}
+
+.headline {
+  margin-top: 3pt;
+  color: var(--quiet);
+  font-size: 12pt;
+}
+
+.contact {
+  margin-top: 6pt;
+}
+
+/* An address goes whole to the next line, and only breaks when it is wider than the page. */
+.contact a {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.headline:empty,
+.contact:empty {
+  display: none;
+}
+
+.section {
+  margin-top: 12pt;
+  padding-top: 8pt;
+  border-top: 0.75pt solid var(--rule);
+}
+
+.section-title {
+  margin-bottom: 5pt;
+  font-size: 12pt;
+  line-height: 1.2;
+  /* A title alone at the end of a page belongs to nothing. */
+  break-after: avoid;
+}
+
+.summary {
+  white-space: pre-line;
+}
+
+.skill + .skill {
+  margin-top: 2.5pt;
+}
+
+.item {
+  break-inside: avoid;
+}
+
+.item + .item {
+  margin-top: 8pt;
+}
+
+/* The date keeps to the right, and a long one never takes more than half of the line. */
+.item-header {
+  display: grid;
+  grid-template-columns: 1fr fit-content(50%);
+  column-gap: 12pt;
+}
+
+.item-title {
+  font-weight: 700;
+}
+
+.item-date {
+  text-align: end;
+}
+
+.item-date,
+.item-subtitle,
+.tech-line {
+  color: var(--quiet);
+}
+
+.bullets {
+  margin-top: 2.5pt;
+  padding-inline-start: 11pt;
+}
+
+.bullets > li + li {
+  margin-top: 1.5pt;
+}
+
+@page {
+  size: A4;
+  margin: 0.5in;
+}
+
+/* The preview has the size and the margins of the paper, so the lines break in the same place. */
+@media screen {
+  .sheet {
+    width: 210mm;
+    min-height: 297mm;
+    padding: var(--margin);
+  }
+}

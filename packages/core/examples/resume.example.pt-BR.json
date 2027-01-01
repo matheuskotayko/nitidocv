@@ -1,0 +1,85 @@
+{
+  "language": "pt-BR",
+  "name": "Ana Souza",
+  "title": "Analista de Dados",
+  "email": "ana.souza@example.com",
+  "phone_display": "(81) 90000-0000",
+  "location": "Recife, PE",
+  "linkedin_url": "https://www.linkedin.com/in/ana-souza-exemplo",
+  "github_url": "https://github.com/ana-souza-exemplo",
+  "website_url": "https://ana.example.com",
+  "summary": "Analista de dados que transforma planilhas espalhadas em relatórios que as pessoas abrem toda semana. Três anos em varejo e logística, da limpeza dos dados à apresentação do resultado. Busco um time em que a análise participe da decisão, e não só do slide.",
+  "skills": [
+    { "group": "Análise", "items": ["SQL", "Python", "Excel", "Estatística"] },
+    {
+      "group": "Relatórios",
+      "items": ["Power BI", "Looker Studio", "Metabase"]
+    },
+    { "group": "Dados", "items": ["PostgreSQL", "BigQuery", "dbt"] },
+    {
+      "group": "Trabalho em equipe",
+      "items": ["Entrevistas com usuários", "Treinamentos", "Documentação"]
+    }
+  ],
+  "experience": [
+    {
+      "role": "Analista de Dados",
+      "company": "Mercado Exemplo",
+      "date": "2024 — Atual",
+      "bullets": [
+        "Automatizei o relatório semanal de vendas, que levava dois dias à mão e agora fica pronto pela manhã",
+        "Descobri com as lojas os produtos que mais faltavam e criei o alerta que elas usam para repor",
+        "Dou uma aula por mês de SQL para pessoas de outras áreas"
+      ]
+    },
+    {
+      "role": "Assistente de Relatórios",
+      "company": "Transportadora Exemplo",
+      "date": "2022 — 2024",
+      "bullets": [
+        "Juntei os registros de entrega de quatro filiais em um só banco de dados",
+        "Escrevi o guia que explica cada número do relatório mensal"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Ônibus Atrasados",
+      "stack": "Python, PostgreSQL, Metabase",
+      "bullets": [
+        "Mapa público das linhas de ônibus que mais atrasam, feito com dados abertos da cidade",
+        "Coleta os dados todo dia e avisa quando a fonte muda de formato"
+      ],
+      "links": [
+        {
+          "label": "Código",
+          "url": "https://github.com/ana-souza-exemplo/onibus-atrasados"
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "title": "Bacharelado em Estatística",
+      "subtitle": "Universidade Exemplo",
+      "date": "2019 — 2023"
+    },
+    {
+      "title": "Modelagem de Dados, curso de 60 horas",
+      "subtitle": "Escola Exemplo",
+      "date": "2024"
+    }
+  ],
+  "languages": [
+    { "name": "Português", "level": "Nativo", "note": "" },
+    { "name": "Inglês", "level": "Avançado", "note": "Reuniões e relatórios" }
+  ],
+  "section_order": [
+    "summary",
+    "experience",
+    "projects",
+    "skills",
+    "education",
+    "languages"
+  ]
+}
