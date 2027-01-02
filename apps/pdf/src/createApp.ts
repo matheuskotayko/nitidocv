@@ -22,6 +22,8 @@ export interface AppDependencies {
   /** Absent when Redis is not configured. */
   counter?: PdfCounter | undefined;
   log: LogEvent;
+  /** Keeps a serverless host awake for work that goes on after the answer. */
+  waitUntil: (work: Promise<void>) => void;
 }
 
 /** The person already has the file here, so a failure is only logged. */
@@ -60,7 +62,7 @@ function exportPdf(dependencies: AppDependencies): RequestHandler {
     } catch (error) {
       return next(error);
     }
-    await countPdf(dependencies);
+    dependencies.waitUntil(countPdf(dependencies));
   };
 }
 
@@ -82,7 +84,7 @@ export function createApp(dependencies: AppDependencies): Express {
   app.use(cors({ origin: config.allowedOrigins }));
   app.post(
     "/export-pdf",
-    // ponytail: counts in memory, one count per running copy. Use a shared store with more copies.
+    // ponytail: counts in memory, one count per running copy. On Vercel, the firewall limits across copies.
     rateLimit({
       windowMs: 60_000,
       limit: config.exportsPerMinute,

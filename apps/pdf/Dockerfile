@@ -12,8 +12,6 @@ RUN pnpm --filter @ats-resume/pdf-service deploy --legacy --prod /app
 FROM node:24-bookworm-slim
 RUN apt-get update && apt-get install -y --no-install-recommends \
   ca-certificates \
-  fontconfig \
-  fonts-liberation \
   libasound2 \
   libatk-bridge2.0-0 \
   libatk1.0-0 \
@@ -35,9 +33,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
   libxss1 \
   libxtst6 \
   && rm -rf /var/lib/apt/lists/*
-
-# The resume asks for Arial. Without a match, Chromium prints in a monospaced font.
-RUN fc-match Arial | grep -q "Liberation Sans"
 
 WORKDIR /app
 COPY --from=build /app ./

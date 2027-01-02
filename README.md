@@ -29,10 +29,10 @@
 Each item links to the tests that verify it.
 
 - **The PDF service does not trust what it receives.** It accepts resume data, not HTML, and escapes the text before building the page. Chromium prints with scripts turned off and network requests blocked, so a resume cannot run code or reach the server's network. Tests: [`pdfRenderer.test.ts`](apps/pdf/test/pdfRenderer.test.ts), [`page.test.ts`](packages/core/test/render/page.test.ts).
-- **The preview and the PDF come from the same HTML.** A single renderer builds it, in a package with no React dependency. One test verifies that the service prints that same page, and another opens it in Chromium to confirm that lines break in the same places on screen and on paper. Tests: [`app.test.ts`](apps/pdf/test/app.test.ts), [`layout.test.ts`](apps/pdf/test/layout.test.ts).
+- **The preview and the PDF come from the same HTML.** A single renderer builds it, in a package with no React dependency. One test verifies that the service prints that same page, and another opens it in Chromium to confirm that lines break in the same places on screen and on paper. Tests: [`createApp.test.ts`](apps/pdf/test/createApp.test.ts), [`layout.test.ts`](apps/pdf/test/layout.test.ts).
 - **Exports wait while Chromium is unpacking.** The library (`@sparticuz/chromium`) unpacks the browser on first use and treats a half-written file as ready, so a second request during that time failed. The service now makes that request wait until unpacking finishes. Test: [`pdfRenderer.test.ts`](apps/pdf/test/pdfRenderer.test.ts).
 - **Importing keeps valid fields from damaged files.** The JSON is validated field by field, and the editor lists what it ignored and why. Test: [`parseResume.test.ts`](packages/core/test/model/parseResume.test.ts).
-- **Resume content stays out of the logs.** When an export fails, the service logs only the error type, because the error message could contain part of the resume. Test: [`app.test.ts`](apps/pdf/test/app.test.ts).
+- **Resume content stays out of the logs.** When an export fails, the service logs only the error type, because the error message could contain part of the resume. Test: [`createApp.test.ts`](apps/pdf/test/createApp.test.ts).
 
 Every pull request runs over 200 tests, builds the PDF service Docker image, and exports a real PDF with it.
 
@@ -97,9 +97,12 @@ docker run --rm -p 3000:3000 nitidocv-pdf
 
 The site and the PDF service are deployed separately.
 
-1. **PDF service:** run the Docker image on any host that accepts containers. Set `ALLOWED_ORIGINS` to your site's URL and `TRUST_PROXY_HOPS` to match the host.
-2. **Site:** import the repository into Vercel with `apps/web` as the root directory. The rest of the configuration comes from [`vercel.json`](apps/web/vercel.json). Set `VITE_PDF_SERVICE_URL` to the PDF service URL.
-3. **Counters (optional):** create an Upstash Redis database and set `KV_REST_API_URL` and `KV_REST_API_TOKEN` on both sides. Without them, the home page counters show no numbers.
+1. **PDF service:** import the repository into Vercel with `apps/pdf` as the root directory. The rest of the configuration comes from [`vercel.json`](apps/pdf/vercel.json). Set `TRUST_PROXY_HOPS` to `1`. In the project's **Firewall**, add a rate limit per IP for `/export-pdf`, because each running copy of the service keeps its own count.
+2. **Site:** import the repository again, as a second project, with `apps/web` as the root directory. The rest of the configuration comes from [`vercel.json`](apps/web/vercel.json). Set `VITE_PDF_SERVICE_URL` to the production domain of the PDF service.
+3. **Connect them:** in the PDF service project, set `ALLOWED_ORIGINS` to the production domain of the site and redeploy. Previews of the site have another address, so the service refuses to export from them.
+4. **Counters (optional):** create an Upstash Redis database and set `KV_REST_API_URL` and `KV_REST_API_TOKEN` on both sides. Without them, the home page counters show no numbers.
+
+The PDF service also runs on any host that accepts containers, with the same Docker image as in [Quick start](#quick-start). There, `TRUST_PROXY_HOPS` depends on the host.
 
 ## Privacy and security
 

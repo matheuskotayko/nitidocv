@@ -34,6 +34,18 @@ describe.runIf(process.platform === "linux")("the browser", () => {
     expect(visits).toEqual([]);
   }, 20_000);
 
+  it("has the letters of Arial, whatever the host has installed", async () => {
+    const pdf = await createChromiumRenderer().render(
+      `<p style="font-family: Arial">Ana <b>Souza</b></p>`,
+    );
+    const fonts = new TextDecoder("latin1")
+      .decode(pdf)
+      .matchAll(/\/BaseFont \/\w+\+([\w-]+)/g);
+    expect(new Set([...fonts].map(([, name]) => name))).toEqual(
+      new Set(["LiberationSans", "LiberationSans-Bold"]),
+    );
+  }, 20_000);
+
   it("does not follow a redirect to the network", async () => {
     const page = `<meta http-equiv="refresh" content="0;url=${internalUrl}/redirect" />`;
     // Chromium may drop the page or print it blank. What matters is that nobody was called.

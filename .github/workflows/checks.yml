@@ -44,5 +44,6 @@ jobs:
             -H 'Content-Type: application/json' --data @body.json \
             -o example.pdf http://localhost:3000/export-pdf
           head -c 5 example.pdf | grep -q '%PDF-'
+          grep -aq 'LiberationSans-Bold' example.pdf
       - if: failure()
         run: docker logs pdf

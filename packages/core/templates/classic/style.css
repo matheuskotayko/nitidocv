@@ -17,7 +17,7 @@
 html {
   background: white;
   color: var(--ink);
-  /* The image of the PDF service has the same letters under another name. */
+  /* The PDF service has letters of the same width, under another name. */
   font:
     9.5pt / 1.38 Arial,
     sans-serif;
