@@ -102,7 +102,7 @@ The site and the PDF service are deployed separately.
 1. **PDF service:** import the repository into Vercel with `apps/pdf` as the root directory. The rest of the configuration comes from [`vercel.json`](apps/pdf/vercel.json). Set `TRUST_PROXY_HOPS` to `1`. In the project's **Firewall**, add a rate limit per IP for `/export-pdf`, because each running copy of the service keeps its own count.
 2. **Site:** import the repository again, as a second project, with `apps/web` as the root directory. The rest of the configuration comes from [`vercel.json`](apps/web/vercel.json). Set `VITE_PDF_SERVICE_URL` to the production domain of the PDF service, and put the same domain in `connect-src`, in `vercel.json`: the browser blocks any other. In the project's **Firewall**, add a rate limit per IP for `/api/metrics-user`.
 3. **Connect them:** in the PDF service project, set `ALLOWED_ORIGINS` to the production domain of the site and redeploy. Previews of the site have another address, so the service refuses to export from them.
-4. **Counters (optional):** create an Upstash Redis database and set `KV_REST_API_URL` and `KV_REST_API_TOKEN` on both sides. Without them, the home page counters show no numbers.
+4. **Counters (optional):** create an Upstash Redis database and set `KV_REST_API_URL` and `KV_REST_API_TOKEN` on both sides. Without them, the home page shows no number. With them, the number of PDFs appears from 50 up.
 
 The PDF service also runs on any host that accepts containers, with the same Docker image as in [Quick start](#quick-start). There, `TRUST_PROXY_HOPS` depends on the host.
 
