@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import HomePage from "@/features/home/HomePage";
@@ -48,6 +48,19 @@ it("works without the counters, and shows no number", async () => {
   const start = screen.getAllByRole("link", { name: "Create resume" });
   expect(start[0]!.getAttribute("href")).toBe("/editor");
   expect(screen.queryByText(/PDFs already made/)).toBeNull();
+});
+
+it("hides the number of PDFs until there are 50", async () => {
+  vi.stubGlobal("fetch", new FakeCounters(49).fetch);
+  renderHome();
+  // Lets the answer arrive, or the number would be missing for another reason.
+  await act(() => new Promise((resolve) => setTimeout(resolve)));
+  expect(screen.queryByText(/PDFs already made/)).toBeNull();
+
+  cleanup();
+  vi.stubGlobal("fetch", new FakeCounters(50).fetch);
+  renderHome();
+  await screen.findByText("50 PDFs already made here.");
 });
 
 it("shows how many PDFs were made, and counts the browser only once", async () => {

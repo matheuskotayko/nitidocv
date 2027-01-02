@@ -5,6 +5,9 @@ import SiteHeader from "./SiteHeader";
 import { PAGE_EDGE } from "./site";
 import { usePdfCount } from "./usePdfCount";
 
+/** Below this, the number makes the site look empty. */
+const MIN_PDFS_TO_SHOW = 50;
+
 export default function HomePage() {
   const { language, messages } = useI18n();
   const { home } = messages;
@@ -57,7 +60,7 @@ export default function HomePage() {
 
       <SiteFooter
         note={
-          pdfCount > 0
+          pdfCount >= MIN_PDFS_TO_SHOW
             ? home.counters(pdfCount.toLocaleString(language))
             : undefined
         }
