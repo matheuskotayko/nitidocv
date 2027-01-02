@@ -8,6 +8,8 @@
 > pessoa. Preencha um formulário, veja o currículo se montar ao lado e baixe um PDF A4 com texto
 > que esses sistemas (ATS) conseguem ler.
 
+**[Use em nitidocv.vercel.app](https://nitidocv.vercel.app)** ou [abra o editor com um exemplo preenchido](https://nitidocv.vercel.app/editor?example).
+
 [![Checks](https://github.com/matheuskotayko/nitidocv/actions/workflows/checks.yml/badge.svg)](https://github.com/matheuskotayko/nitidocv/actions/workflows/checks.yml)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Node](https://img.shields.io/badge/node-24-blue)](.nvmrc)
@@ -16,7 +18,7 @@
   <img src=".github/assets/editor.pt-BR.jpg" alt="Editor com as seções, o formulário e o preview do currículo lado a lado" width="820" />
 </p>
 
-**Tecnologias:** TypeScript, React, Node.js, Express, Puppeteer, Docker, GitHub Actions.
+**Tecnologias:** TypeScript, React, Node.js, Express, Puppeteer, Docker, Vercel, GitHub Actions.
 
 ## Por que usar
 
@@ -45,7 +47,7 @@ formulário ──> currículo em JSON ──┬──> renderizador ──> pre
 ```
 
 O editor roda no navegador. Só a exportação de PDF sai dele: o currículo vai para o serviço de
-PDF que você configurar, que monta a mesma página e a imprime com o Chromium.
+PDF, que monta a mesma página e a imprime com o Chromium.
 
 | Pasta                            | O que tem                                                     |
 | -------------------------------- | ------------------------------------------------------------- |
@@ -55,7 +57,7 @@ PDF que você configurar, que monta a mesma página e a imprime com o Chromium.
 
 ## Começando
 
-Ainda não há uma versão publicada, então rode na sua máquina. Você precisa de Node 24, pnpm 10 (`corepack enable` instala) e, para exportar PDF, Docker.
+Para rodar na sua máquina, você precisa de Node 24, pnpm 10 (`corepack enable` instala) e, para exportar PDF, Docker.
 
 ```bash
 git clone https://github.com/matheuskotayko/nitidocv.git
