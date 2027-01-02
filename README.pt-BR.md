@@ -29,10 +29,10 @@
 Cada item aponta para os testes que o verificam.
 
 - **O serviço de PDF não confia no que recebe.** Ele aceita os dados do currículo, não HTML, e escapa o texto antes de montar a página. O Chromium imprime com scripts desligados e chamadas de rede bloqueadas, então um currículo não executa código nem alcança a rede do servidor. Testes: [`pdfRenderer.test.ts`](apps/pdf/test/pdfRenderer.test.ts), [`page.test.ts`](packages/core/test/render/page.test.ts).
-- **O preview e o PDF saem do mesmo HTML.** Um único renderizador monta a página em um pacote que não depende de React. Um teste verifica que o serviço imprime essa mesma página, e outro a abre no Chromium para confirmar que as linhas quebram no mesmo lugar na tela e no papel. Testes: [`app.test.ts`](apps/pdf/test/app.test.ts), [`layout.test.ts`](apps/pdf/test/layout.test.ts).
+- **O preview e o PDF saem do mesmo HTML.** Um único renderizador monta a página em um pacote que não depende de React. Um teste verifica que o serviço imprime essa mesma página, e outro a abre no Chromium para confirmar que as linhas quebram no mesmo lugar na tela e no papel. Testes: [`createApp.test.ts`](apps/pdf/test/createApp.test.ts), [`layout.test.ts`](apps/pdf/test/layout.test.ts).
 - **As exportações esperam a extração do Chromium.** No primeiro uso, a biblioteca (`@sparticuz/chromium`) extrai o navegador e trata como pronto um arquivo ainda pela metade, então um segundo pedido nesse intervalo falhava. Agora o serviço faz esse pedido esperar a extração terminar. Teste: [`pdfRenderer.test.ts`](apps/pdf/test/pdfRenderer.test.ts).
 - **A importação aproveita os campos válidos de um arquivo com erro.** O JSON é validado campo a campo, e o editor lista o que ignorou e por quê. Teste: [`parseResume.test.ts`](packages/core/test/model/parseResume.test.ts).
-- **O conteúdo do currículo fica fora dos logs.** Quando uma exportação falha, o serviço registra só o tipo do erro, porque a mensagem poderia conter parte do currículo. Teste: [`app.test.ts`](apps/pdf/test/app.test.ts).
+- **O conteúdo do currículo fica fora dos logs.** Quando uma exportação falha, o serviço registra só o tipo do erro, porque a mensagem poderia conter parte do currículo. Teste: [`createApp.test.ts`](apps/pdf/test/createApp.test.ts).
 
 Cada pull request roda mais de 200 testes, constrói a imagem Docker do serviço de PDF e exporta um PDF de verdade com ela.
 
@@ -97,9 +97,12 @@ docker run --rm -p 3000:3000 nitidocv-pdf
 
 O site e o serviço de PDF são publicados separadamente.
 
-1. **Serviço de PDF:** rode a imagem Docker em uma hospedagem que aceite contêineres. Defina `ALLOWED_ORIGINS` com o endereço do site e `TRUST_PROXY_HOPS` conforme a hospedagem.
-2. **Site:** importe o repositório na Vercel com `apps/web` como pasta raiz. O resto vem do [`vercel.json`](apps/web/vercel.json). Defina `VITE_PDF_SERVICE_URL` com o endereço do serviço.
-3. **Contadores (opcional):** crie um Redis na Upstash e defina `KV_REST_API_URL` e `KV_REST_API_TOKEN` no serviço de PDF e na Vercel. Sem eles, os contadores da home ficam sem número.
+1. **Serviço de PDF:** importe o repositório na Vercel com `apps/pdf` como pasta raiz. O resto vem do [`vercel.json`](apps/pdf/vercel.json). Defina `TRUST_PROXY_HOPS` como `1`. No **Firewall** do projeto, crie um limite por IP para `/export-pdf`, porque cada cópia do serviço conta os pedidos sozinha.
+2. **Site:** importe o repositório de novo, como um segundo projeto, com `apps/web` como pasta raiz. O resto vem do [`vercel.json`](apps/web/vercel.json). Defina `VITE_PDF_SERVICE_URL` com o domínio de produção do serviço de PDF.
+3. **Ligar os dois:** no projeto do serviço de PDF, defina `ALLOWED_ORIGINS` com o domínio de produção do site e publique de novo. As prévias do site têm outro endereço, então o serviço recusa exportar a partir delas.
+4. **Contadores (opcional):** crie um Redis na Upstash e defina `KV_REST_API_URL` e `KV_REST_API_TOKEN` no serviço de PDF e na Vercel. Sem eles, os contadores da home ficam sem número.
+
+O serviço de PDF também roda em qualquer hospedagem que aceite contêineres, com a mesma imagem Docker de [Começando](#começando). Nesse caso, `TRUST_PROXY_HOPS` depende da hospedagem.
 
 ## Privacidade e segurança
 

@@ -3,7 +3,7 @@ import type { Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { parseResume, renderResumeHtml } from "@ats-resume/core";
-import { createApp, type AppDependencies } from "../src/app";
+import { createApp, type AppDependencies } from "../src/createApp";
 import { readConfig } from "../src/config";
 import type { LogEvent } from "../src/log";
 import { createPdfCounter, type PdfCounter } from "../src/pdfCounter";
@@ -41,6 +41,7 @@ class FakePdfCounter implements PdfCounter {
 let server: Server | undefined;
 let renderer: FakePdfRenderer;
 let events: Parameters<LogEvent>[];
+let pendingWork: Promise<void>[];
 
 function start(
   env: NodeJS.ProcessEnv = {},
@@ -50,6 +51,7 @@ function start(
     config: readConfig({ ALLOWED_ORIGINS: SITE, ...env }),
     renderer,
     log: (...event) => events.push(event),
+    waitUntil: (work) => pendingWork.push(work),
     ...extra,
   });
   server = app.listen(0);
@@ -68,6 +70,7 @@ function post(body: unknown, headers = {}): Promise<Response> {
 beforeEach(() => {
   renderer = new FakePdfRenderer();
   events = [];
+  pendingWork = [];
 });
 afterEach(() => {
   server?.closeAllConnections();
@@ -180,6 +183,13 @@ describe("the PDF counter", () => {
     const response = await post({ resume: {} });
     expect(await response.text()).toBe("%PDF-1.7");
     expect(counter.calls).toBe(1);
+  });
+
+  it("keeps the host awake until it has counted", async () => {
+    start({}, { counter: new FakePdfCounter("broken") });
+    await post({ resume: {} });
+    expect(pendingWork).toHaveLength(1);
+    await expect(pendingWork[0]).resolves.toBeUndefined();
   });
 
   it("only logs a failure", async () => {

@@ -18,6 +18,7 @@
     "@ats-resume/core": "workspace:*",
     "@sparticuz/chromium": "^158.0.1",
     "@upstash/redis": "^1.41.1",
+    "@vercel/functions": "^4.0.10",
     "cors": "^2.8.6",
     "express": "^4.22.3",
     "express-rate-limit": "^8.7.6",

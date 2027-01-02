@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "express",
+  "installCommand": "pnpm install --frozen-lockfile --filter @ats-resume/pdf-service...",
+  "buildCommand": "pnpm --filter @ats-resume/core build",
+  "regions": ["gru1"],
+  "functions": {
+    "src/server.ts": {
+      "includeFiles": "{fonts,../../packages/core/templates}/**"
+    }
+  }
+}
