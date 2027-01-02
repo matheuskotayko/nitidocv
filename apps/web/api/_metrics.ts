@@ -19,6 +19,7 @@ export interface MetricsRequest {
 
 /** The part of a Vercel response that the counters use. */
 export interface MetricsResponse {
+  setHeader(name: string, value: string): unknown;
   status(code: number): MetricsResponse;
   json(body: unknown): unknown;
 }
@@ -95,6 +96,8 @@ export const createReadHandler = (openStore: OpenStore): Handler =>
       store.get("metrics:users_total"),
       store.get("metrics:pdfs_total"),
     ]);
+    // Vercel answers repeated visits by itself, so they do not use up the free quota of Redis.
+    res.setHeader("Cache-Control", "public, s-maxage=60");
     res
       .status(200)
       .json({ usersTotal: usersTotal ?? 0, pdfsTotal: pdfsTotal ?? 0 });
