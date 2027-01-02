@@ -8,6 +8,8 @@
 > that parses a PDF before a person reads it. Fill in a form, watch the preview update next to it,
 > and download an A4 PDF whose text those systems can read.
 
+**[Try it at nitidocv.vercel.app](https://nitidocv.vercel.app)**, or [open the editor with an example filled in](https://nitidocv.vercel.app/editor?example).
+
 [![Checks](https://github.com/matheuskotayko/nitidocv/actions/workflows/checks.yml/badge.svg)](https://github.com/matheuskotayko/nitidocv/actions/workflows/checks.yml)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Node](https://img.shields.io/badge/node-24-blue)](.nvmrc)
@@ -16,7 +18,7 @@
   <img src=".github/assets/editor.jpg" alt="Editor with the sections, the form and the resume preview side by side" width="820" />
 </p>
 
-**Stack:** TypeScript, React, Node.js, Express, Puppeteer, Docker, GitHub Actions.
+**Stack:** TypeScript, React, Node.js, Express, Puppeteer, Docker, Vercel, GitHub Actions.
 
 ## Why use it
 
@@ -44,8 +46,8 @@ form ──> resume JSON ──┬──> renderer ──> preview
                        └──> resume.json
 ```
 
-The editor runs in the browser. Only PDF export leaves it: the resume is sent to the PDF service
-you configure, which builds the same page and prints it with Chromium.
+The editor runs in the browser. Only PDF export leaves it: the resume is sent to the PDF service,
+which builds the same page and prints it with Chromium.
 
 | Folder                           | What is in it                                             |
 | -------------------------------- | --------------------------------------------------------- |
@@ -55,7 +57,7 @@ you configure, which builds the same page and prints it with Chromium.
 
 ## Quick start
 
-There is no hosted public version yet, so run it locally. You need Node 24, pnpm 10 (`corepack enable` installs it), and Docker for PDF export.
+To run it on your machine, you need Node 24, pnpm 10 (`corepack enable` installs it), and Docker for PDF export.
 
 ```bash
 git clone https://github.com/matheuskotayko/nitidocv.git
