@@ -100,7 +100,7 @@ docker run --rm -p 3000:3000 nitidocv-pdf
 O site e o serviço de PDF são publicados separadamente.
 
 1. **Serviço de PDF:** importe o repositório na Vercel com `apps/pdf` como pasta raiz. O resto vem do [`vercel.json`](apps/pdf/vercel.json). Defina `TRUST_PROXY_HOPS` como `1`. No **Firewall** do projeto, crie um limite por IP para `/export-pdf`, porque cada cópia do serviço conta os pedidos sozinha.
-2. **Site:** importe o repositório de novo, como um segundo projeto, com `apps/web` como pasta raiz. O resto vem do [`vercel.json`](apps/web/vercel.json). Defina `VITE_PDF_SERVICE_URL` com o domínio de produção do serviço de PDF.
+2. **Site:** importe o repositório de novo, como um segundo projeto, com `apps/web` como pasta raiz. O resto vem do [`vercel.json`](apps/web/vercel.json). Defina `VITE_PDF_SERVICE_URL` com o domínio de produção do serviço de PDF e ponha o mesmo domínio no `connect-src` do `vercel.json`: o navegador bloqueia qualquer outro. No **Firewall** do projeto, crie um limite por IP para `/api/metrics-user`.
 3. **Ligar os dois:** no projeto do serviço de PDF, defina `ALLOWED_ORIGINS` com o domínio de produção do site e publique de novo. As prévias do site têm outro endereço, então o serviço recusa exportar a partir delas.
 4. **Contadores (opcional):** crie um Redis na Upstash e defina `KV_REST_API_URL` e `KV_REST_API_TOKEN` no serviço de PDF e na Vercel. Sem eles, os contadores da home ficam sem número.
 

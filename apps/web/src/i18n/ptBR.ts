@@ -244,7 +244,7 @@ export const ptBR: Messages = {
 
   privacy: {
     title: "Privacidade",
-    updated: "Atualizado em dezembro de 2026",
+    updated: "Atualizado em janeiro de 2027",
     intro:
       "O NítidoCV foi feito para precisar de poucos dados seus. Esta página conta quais ele usa e o que você pode fazer, como pede a Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018).",
     sections: [
@@ -258,7 +258,7 @@ export const ptBR: Messages = {
       },
       {
         title: "Dados técnicos",
-        text: "Como em qualquer site, os servidores recebem o endereço IP de quem acessa. Nós o usamos para limitar quantos PDFs são feitos por minuto, e não o salvamos. As empresas que hospedam o site podem manter registros próprios, inclusive fora do Brasil.",
+        text: "Como em qualquer site, os servidores recebem o endereço IP de quem acessa. Nós o usamos para limitar quantos PDFs são feitos e quantas visitas são contadas por minuto, e não o salvamos. As empresas que hospedam o site podem manter registros próprios, inclusive fora do Brasil.",
       },
       {
         title: "O que não fazemos",

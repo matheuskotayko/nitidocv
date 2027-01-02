@@ -62,17 +62,18 @@ O GitHub Actions repete essas verificações em cada PR e também constrói a im
 
 ## Antes de…
 
-| Antes de…                          | Saiba                                                                                                                                                                                                                                              |
-| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| criar uma seção no currículo       | Mude junto: `types.ts`, `parseResume.ts`, `sections.ts` e `page.ts` (a seção e seu marcador), `page.html`, `resumeReducer.ts` (`ListSection`), um formulário em `sections/` registrado em `EditorSections.tsx`, `resume.example.json` e os testes. |
-| mudar o formato do JSON            | Quem já exportou um arquivo precisa conseguir importá-lo, e quem já tem um rascunho salvo precisa conseguir abri-lo (`resumeDraft.ts`). Campo novo é opcional ou ganha valor padrão em `parseResume`, a única porta de entrada de JSON.            |
-| mexer nas fontes do PDF            | O Chromium do serviço só enxerga `apps/pdf/fonts`, igual em toda hospedagem. O `hintstyle` do `fonts.conf` mantém as quebras de linha iguais às do preview (garantido por `layout.test.ts`).                                                       |
-| renomear arquivo em `apps/pdf/src` | A Vercel escolhe a entrada pelo nome: um `app.ts` ou `index.ts` toma o lugar do `server.ts`, que também precisa importar `express`.                                                                                                                |
-| criar outro modelo                 | O nome da pasta (`classic`) está fixo em `usePreviewHtml.ts` e em `resumePage.ts`, no serviço de PDF. Mude os dois.                                                                                                                                |
-| guardar ou enviar um dado          | A página `/privacy` diz tudo que o site guarda, envia e por quanto tempo. Mude o texto em `privacy`, nos dois arquivos de `apps/web/src/i18n`, e a data.                                                                                           |
-| testar métricas                    | `/api` só existe na Vercel. No `pnpm dev` as chamadas falham em silêncio, e a home não mostra número.                                                                                                                                              |
-| escrever um texto na tela          | Ele vai nos dois arquivos de `apps/web/src/i18n`. Faltando em um deles, o build falha.                                                                                                                                                             |
-| mudar a aparência                  | Leia o [DESIGN.md](apps/web/DESIGN.md). As cores ficam em `theme.css`.                                                                                                                                                                             |
+| Antes de…                                      | Saiba                                                                                                                                                                                                                                              |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| criar uma seção no currículo                   | Mude junto: `types.ts`, `parseResume.ts`, `sections.ts` e `page.ts` (a seção e seu marcador), `page.html`, `resumeReducer.ts` (`ListSection`), um formulário em `sections/` registrado em `EditorSections.tsx`, `resume.example.json` e os testes. |
+| mudar o formato do JSON                        | Quem já exportou um arquivo precisa conseguir importá-lo, e quem já tem um rascunho salvo precisa conseguir abri-lo (`resumeDraft.ts`). Campo novo é opcional ou ganha valor padrão em `parseResume`, a única porta de entrada de JSON.            |
+| mexer nas fontes do PDF                        | O Chromium do serviço só enxerga `apps/pdf/fonts`, igual em toda hospedagem. O `hintstyle` do `fonts.conf` mantém as quebras de linha iguais às do preview (garantido por `layout.test.ts`).                                                       |
+| renomear arquivo em `apps/pdf/src`             | A Vercel escolhe a entrada pelo nome: um `app.ts` ou `index.ts` toma o lugar do `server.ts`, que também precisa importar `express`.                                                                                                                |
+| criar outro modelo                             | O nome da pasta (`classic`) está fixo em `usePreviewHtml.ts` e em `resumePage.ts`, no serviço de PDF. Mude os dois.                                                                                                                                |
+| guardar ou enviar um dado                      | A página `/privacy` diz tudo que o site guarda, envia e por quanto tempo. Mude o texto em `privacy`, nos dois arquivos de `apps/web/src/i18n`, e a data.                                                                                           |
+| testar métricas                                | `/api` só existe na Vercel. No `pnpm dev` as chamadas falham em silêncio, e a home não mostra número.                                                                                                                                              |
+| chamar outro endereço ou carregar algo de fora | O navegador bloqueia tudo que não está no `Content-Security-Policy` de `apps/web/vercel.json` (garantido por `securityHeaders.test.ts`). No `pnpm dev` ele não vale: teste na prévia da Vercel.                                                    |
+| escrever um texto na tela                      | Ele vai nos dois arquivos de `apps/web/src/i18n`. Faltando em um deles, o build falha.                                                                                                                                                             |
+| mudar a aparência                              | Leia o [DESIGN.md](apps/web/DESIGN.md). As cores ficam em `theme.css`.                                                                                                                                                                             |
 
 ## Padrão de código
 
@@ -147,5 +148,5 @@ passar por ele, não em refatoração avulsa.
 
 O que o código ainda não cumpre:
 
-- Quem gera um UUID novo a cada chamada ainda infla o contador de usuários. O limite por IP fica na proteção da Vercel.
+- Quem gera um UUID novo a cada chamada ainda infla o contador de usuários. Na Vercel, o limite por IP do Firewall só torna isso lento.
 - O limite por minuto do `apps/pdf` conta na memória de cada cópia. Com mais de uma cópia, o limite se multiplica. Na Vercel, o limite por IP do Firewall cobre isso.

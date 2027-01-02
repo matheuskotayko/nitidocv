@@ -242,7 +242,7 @@ export const en = {
 
   privacy: {
     title: "Privacy",
-    updated: "Updated in December 2026",
+    updated: "Updated in January 2027",
     intro:
       "NítidoCV was made to need very little of your data. This page tells what it uses and what you can do about it, as the Brazilian data protection law (LGPD, Law 13.709/2018) asks.",
     sections: [
@@ -256,7 +256,7 @@ export const en = {
       },
       {
         title: "Technical data",
-        text: "Like any site, the servers receive the IP address of who visits. We use it to limit how many PDFs are made per minute, and do not save it. The companies that host the site may keep their own records, including outside Brazil.",
+        text: "Like any site, the servers receive the IP address of who visits. We use it to limit how many PDFs are made and visits are counted per minute, and do not save it. The companies that host the site may keep their own records, including outside Brazil.",
       },
       {
         title: "What we don't do",
