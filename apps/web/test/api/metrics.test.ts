@@ -29,6 +29,10 @@ class FakeRedis implements CounterStore {
 class FakeResponse implements MetricsResponse {
   code = 0;
   body: unknown;
+  readonly headers = new Map<string, string>();
+  setHeader(name: string, value: string): void {
+    this.headers.set(name, value);
+  }
   status(code: number): this {
     this.code = code;
     return this;
@@ -94,6 +98,19 @@ describe("reading the counters", () => {
       "GET",
     );
     expect([code, body]).toEqual([200, { usersTotal: 0, pdfsTotal: 0 }]);
+  });
+
+  it("lets Vercel repeat a good answer, but never a failure", async () => {
+    const good = await call(
+      createReadHandler(() => redis),
+      "GET",
+    );
+    expect(good.headers.get("Cache-Control")).toContain("s-maxage=60");
+    const off = await call(
+      createReadHandler(() => undefined),
+      "GET",
+    );
+    expect(off.headers.size).toBe(0);
   });
 
   it("answers what was counted", async () => {
