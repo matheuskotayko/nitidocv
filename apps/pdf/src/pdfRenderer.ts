@@ -1,7 +1,9 @@
+import { fileURLToPath } from "node:url";
 import chromium from "@sparticuz/chromium";
 import puppeteer, { type Browser } from "puppeteer-core";
 
 const EXPORT_TIMEOUT_MS = 20_000;
+const FONTS = fileURLToPath(new URL("../fonts/fonts.conf", import.meta.url));
 
 export interface PdfRenderer {
   render(html: string): Promise<Uint8Array>;
@@ -18,6 +20,21 @@ function findChromium(): Promise<string> {
     unpacking = undefined;
   });
   return unpacking;
+}
+
+/**
+ * A new Chromium that only sees the fonts of this service.
+ *
+ * @example const browser = await launchChromium();
+ */
+export async function launchChromium(): Promise<Browser> {
+  return puppeteer.launch({
+    args: chromium.args,
+    env: { ...process.env, FONTCONFIG_FILE: FONTS },
+    executablePath: await findChromium(),
+    headless: true,
+    timeout: EXPORT_TIMEOUT_MS,
+  });
 }
 
 async function printPage(browser: Browser, html: string): Promise<Uint8Array> {
@@ -48,12 +65,7 @@ export function createChromiumRenderer(
 ): PdfRenderer {
   return {
     async render(html) {
-      const browser = await puppeteer.launch({
-        args: chromium.args,
-        executablePath: await findChromium(),
-        headless: true,
-        timeout: EXPORT_TIMEOUT_MS,
-      });
+      const browser = await launchChromium();
       let deadline: NodeJS.Timeout | undefined;
       // Rejects by itself: a call made right after the kill may never answer.
       const expired = new Promise<never>((_resolve, reject) => {

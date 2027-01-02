@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
-import chromium from "@sparticuz/chromium";
-import puppeteer, { type Browser } from "puppeteer-core";
+import type { Browser } from "puppeteer-core";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { launchChromium } from "../src/pdfRenderer";
 import { renderResumePage } from "../src/resumePage";
 
 // The bundled Chromium is a Linux build. Elsewhere, run these inside the Docker image.
@@ -9,11 +9,7 @@ describe.runIf(process.platform === "linux")("the page as printed", () => {
   let browser: Browser;
 
   beforeAll(async () => {
-    browser = await puppeteer.launch({
-      args: chromium.args,
-      executablePath: await chromium.executablePath(),
-      headless: true,
-    });
+    browser = await launchChromium();
   }, 20_000);
   afterAll(() => browser.close());
 
@@ -30,6 +26,18 @@ describe.runIf(process.platform === "linux")("the page as printed", () => {
     await page.setContent(renderResumePage(resume));
     return (await page.evaluate(script)) as T;
   }
+
+  it("keeps the real width of the letters, so lines break as with Arial", async () => {
+    const [small, large] = await measure<number[]>(
+      {},
+      `["9.5pt", "95pt"].map((size) => {
+        document.body.innerHTML = '<span style="white-space: nowrap">Data analyst who turns scattered spreadsheets</span>';
+        document.body.style.fontSize = size;
+        return document.querySelector("span").getBoundingClientRect().width;
+      })`,
+    );
+    expect(small! * 10).toBeCloseTo(large!, -1);
+  });
 
   it("keeps the line breaks of the summary", async () => {
     const height = `document.querySelector(".summary").offsetHeight`;
